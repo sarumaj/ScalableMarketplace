@@ -13,9 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
+        # The maintained LTS lines. Node.js 20 left support in April 2026, and Hardhat's
+        # EDR (0.26, from Hardhat 2.30) needs 22 or later.
         node-version:
-        - 20.x
         - 22.x
+        - 24.x
     steps:
     - uses: https://github.com/actions/checkout@v7
     - name: Use Node.js ${{ matrix.node-version }}
